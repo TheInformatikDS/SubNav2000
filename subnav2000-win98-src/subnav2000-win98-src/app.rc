@@ -1,0 +1,74 @@
+/*
+ * app.rc — Risorse Win32 compatibili Windows 98 FE/SE
+ * Menu classico File / View / Play / Tools / Help + Login con selezione bitrate/raw e buffer.
+ */
+#include <windows.h>
+#include "resource.h"
+
+IDI_APP_ICON ICON "subnav2000.ico"
+
+IDM_MAIN MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&Connetti Navidrome / Login...",  IDM_FILE_CONNECT
+        MENUITEM "&Aggiorna libreria",              IDM_FILE_REFRESH
+        MENUITEM "&Svuota cache copertine",         IDM_FILE_CLEAR_CACHE
+        MENUITEM SEPARATOR
+        MENUITEM "&Esci",                           IDM_FILE_EXIT
+    END
+    POPUP "&View"
+    BEGIN
+        MENUITEM "&Now Playing",                    IDM_VIEW_NOWPLAYING
+        MENUITEM "&Media Library",                  IDM_VIEW_LIBRARY
+        MENUITEM "Modalita' &Compatta",             IDM_VIEW_MINI
+    END
+    POPUP "&Play"
+    BEGIN
+        MENUITEM "&Play / Pausa",                   IDM_PLAY_PLAYPAUSE
+        MENUITEM "&Stop",                           IDM_PLAY_STOP
+        MENUITEM "&Successivo",                     IDM_PLAY_NEXT
+        MENUITEM "&Precedente",                     IDM_PLAY_PREV
+    END
+    POPUP "&Tools"
+    BEGIN
+        MENUITEM "&Impostazioni Bitrate / Buffer...", IDM_FILE_CONNECT
+        MENUITEM "&Svuota cache FAT32",               IDM_FILE_CLEAR_CACHE
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&Informazioni su SubNav 2000",    IDM_HELP_ABOUT
+    END
+END
+
+IDD_LOGIN DIALOGEX 0, 0, 310, 224
+STYLE DS_SETFONT | DS_MODALFRAME | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "SubNav 2000 — Connessione Navidrome"
+FONT 8, "MS Sans Serif"
+BEGIN
+    LTEXT           "URL server Navidrome (HTTP consigliato su Win98):", -1, 10, 10, 210, 8
+    EDITTEXT        IDC_SERVER_URL, 10, 21, 290, 14, ES_AUTOHSCROLL
+
+    LTEXT           "Username:", -1, 10, 42, 80, 8
+    EDITTEXT        IDC_USERNAME, 10, 53, 140, 14, ES_AUTOHSCROLL
+
+    LTEXT           "Password:", -1, 160, 42, 80, 8
+    EDITTEXT        IDC_PASSWORD, 160, 53, 140, 14, ES_PASSWORD | ES_AUTOHSCROLL
+
+    GROUPBOX        "Audio e Transcoding lato server Navidrome", -1, 10, 74, 290, 48
+    LTEXT           "Qualita' / Bitrate stream:", -1, 18, 88, 120, 8
+    COMBOBOX        IDC_BITRATE_COMBO, 18, 99, 170, 96, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+
+    LTEXT           "Buffer streaming:", -1, 198, 88, 92, 8
+    COMBOBOX        IDC_BUFFER_COMBO, 198, 99, 94, 96, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+
+    AUTOCHECKBOX    "Salva credenziali sul disco locale", IDC_SAVE_CREDS, 10, 130, 190, 10
+    LTEXT           "", IDC_SECURITY_WARN, 10, 144, 290, 22
+
+    LTEXT           "Stato:", -1, 10, 170, 40, 8
+    LTEXT           "Inserisci i parametri server Navidrome.", IDC_LOGIN_STATUS, 10, 181, 290, 16
+
+    PUSHBUTTON      "Test connessione", IDC_TEST_BTN, 10, 202, 82, 16
+    DEFPUSHBUTTON   "Login", IDOK, 192, 202, 52, 16
+    PUSHBUTTON      "Annulla", IDCANCEL, 248, 202, 52, 16
+END
