@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="subnav2000.ico" alt="SubNav 2000 Logo" width="72" height="72" />
+<img src="subnav2000.png" alt="SubNav 2000 Logo" width="72" height="72" />
 
 # SubNav 2000
 
